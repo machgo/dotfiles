@@ -23,6 +23,12 @@ vim.opt.undofile = true
 
 vim.opt.updatetime = 50
 
+vim.opt.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+    group = vim.api.nvim_create_augroup("AutoReload", { clear = true }),
+    command = "checktime",
+})
+
 vim.opt.colorcolumn = "80"
 
 if vim.fn.has('wsl') == 1 then
