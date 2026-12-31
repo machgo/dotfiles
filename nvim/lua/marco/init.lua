@@ -1,4 +1,5 @@
 require("marco.lazy")
 require("marco.remap")
 require("marco.set")
+require("marco.filetypes")
 require("marco.lsp")
