@@ -1,3 +1,5 @@
+local autoformat = require("marco.autoformat")
+
 return {
 	"nvim-lualine/lualine.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
@@ -15,7 +17,15 @@ return {
 					mode = 0,
 				},
 			},
-			lualine_x = { "encoding", "fileformat", "filetype", "lsp_status" },
+			lualine_x = {
+				function()
+					return autoformat(0) and "" or "Fmt off"
+				end,
+				"encoding",
+				"fileformat",
+				"filetype",
+				"lsp_status",
+			},
 			lualine_y = { "progress" },
 			lualine_z = { "location" },
 		},

@@ -30,6 +30,7 @@ return {
 				-- Linters and formatters
 				"ansible-lint",
 				"black",
+				"goimports",
 				"hclfmt",
 				"isort",
 				"prettier",
