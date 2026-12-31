@@ -1,1 +1,1 @@
-vim.lsp.enable({ "yamlls", "ansiblels", "lua_ls", "marksman", "powershell_es", "terraformls", "pyright", "gopls" })
+vim.lsp.enable({ "yamlls", "ansiblels", "lua_ls", "marksman", "powershell_es", "tofu_ls", "tflint", "pyright", "gopls" })

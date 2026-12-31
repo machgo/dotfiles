@@ -1,4 +1,11 @@
 vim.filetype.add({
+	-- Keep even empty .tf files on the terraform filetype for both tofu-ls and TFLint.
+	-- Register OpenTofu extensions explicitly so tofu-ls and Conform recognize them.
+	extension = {
+		tf = "terraform",
+		tofu = "opentofu",
+		tofuvars = "opentofu-vars",
+	},
 	pattern = {
 		[".*/[Aa]nsible/.*%.ya?ml"] = "yaml.ansible",
 		[".*/[^/]+%-ansible/.*%.ya?ml"] = "yaml.ansible",
@@ -13,8 +20,10 @@ vim.filetype.add({
 		[".*/site%.ya?ml"] = "yaml.ansible",
 
 		[".*%.pkr%.hcl"] = { "hclpacker", { priority = 1 } },
-		[".*%.hcl"] = "terraform",
 	},
 })
 
+-- Packer and OpenTofu filetypes reuse the HCL and Terraform parsers.
+-- TFLint runs as a language server and needs no Treesitter registration.
 vim.treesitter.language.register("hcl", "hclpacker")
+vim.treesitter.language.register("terraform", { "opentofu", "opentofu-vars" })

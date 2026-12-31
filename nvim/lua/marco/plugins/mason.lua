@@ -23,7 +23,8 @@ return {
 				"marksman",
 				"powershell-editor-services",
 				"pyright",
-				"terraform-ls",
+				"tofu-ls",
+				"tflint",
 				"yaml-language-server",
 
 				-- Linters and formatters
@@ -34,7 +35,6 @@ return {
 				"prettier",
 				"prettierd",
 				"stylua",
-				"terraform",
 			},
 			run_on_start = true,
 			auto_update = true,
