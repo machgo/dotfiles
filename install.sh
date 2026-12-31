@@ -3,6 +3,7 @@ set -eu
 
 repo=$(CDPATH='' cd -P "$(dirname "$0")" && pwd)
 config=${XDG_CONFIG_HOME:-"$HOME/.config"}
+rules=codex-rules/global-agents.md
 status=0
 
 link_config() {
@@ -12,10 +13,11 @@ link_config() {
     if [ -L "$target" ] && [ "$target" -ef "$source_path" ]; then
         return
     fi
-    # Migrate only broken links created before the global rules were renamed.
-    if [ "$1" = global-agents.md ] && [ -L "$target" ] && [ ! -e "$target" ] &&
-        [ "$(readlink "$target")" = "$repo/AGENTS.md" ]; then
-        unlink "$target"
+    # Migrate only broken links to previous locations of the global rules.
+    if [ "$1" = "$rules" ] && [ -L "$target" ] && [ ! -e "$target" ]; then
+        case "$(readlink "$target")" in
+            "$repo/AGENTS.md"|"$repo/global-agents.md") unlink "$target" ;;
+        esac
     fi
     if [ -e "$target" ] || [ -L "$target" ]; then
         printf 'Skipping existing path: %s\n' "$target" >&2
@@ -30,6 +32,6 @@ link_config() {
 link_config nvim "$config/nvim"
 link_config config.ghostty "$config/ghostty/config.ghostty"
 link_config tmux.conf "$config/tmux/tmux.conf"
-link_config global-agents.md "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
-link_config global-agents.md "$HOME/.gemini/AGENTS.md"
+link_config "$rules" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
+link_config "$rules" "$HOME/.gemini/AGENTS.md"
 exit "$status"
