@@ -1,4 +1,4 @@
-vim.lsp.enable({ "yaml", "ansible", "lua", "marksman", "powershell_es", "terraformls", "pyright", "gopls" })
+vim.lsp.enable({ "yamlls", "ansiblels", "lua_ls", "marksman", "powershell_es", "terraformls", "pyright", "gopls" })
 
 -- yaml for ansible files
 vim.filetype.add({
@@ -15,12 +15,6 @@ vim.filetype.add({
 		[".*pkr.hcl"] = "hclpacker",
 		[".*.hcl"] = "terraform",
 	},
-})
-
--- setup powershell lsp
-vim.lsp.config("powershell_es", {
-	bundle_path = "~/.local/share/nvim/mason/packages/powershell-editor-services",
-	shell = "pwsh",
 })
 
 -- treesitter for hcl
