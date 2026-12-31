@@ -12,6 +12,11 @@ link_config() {
     if [ -L "$target" ] && [ "$target" -ef "$source_path" ]; then
         return
     fi
+    # Migrate only broken links created before the global rules were renamed.
+    if [ "$1" = global-agents.md ] && [ -L "$target" ] && [ ! -e "$target" ] &&
+        [ "$(readlink "$target")" = "$repo/AGENTS.md" ]; then
+        unlink "$target"
+    fi
     if [ -e "$target" ] || [ -L "$target" ]; then
         printf 'Skipping existing path: %s\n' "$target" >&2
         status=1
@@ -25,4 +30,6 @@ link_config() {
 link_config nvim "$config/nvim"
 link_config config.ghostty "$config/ghostty/config.ghostty"
 link_config tmux.conf "$config/tmux/tmux.conf"
+link_config global-agents.md "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
+link_config global-agents.md "$HOME/.gemini/AGENTS.md"
 exit "$status"
