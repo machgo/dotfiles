@@ -34,6 +34,10 @@ return {
 			lsp_format = "fallback",
 		},
 		format_on_save = function(bufnr)
+			-- Leave formatting of generated lock files to OpenTofu or Terraform.
+			if vim.api.nvim_buf_get_name(bufnr):match("%.lock%.hcl$") then
+				return
+			end
 			-- Disable with a global or buffer-local variable
 			if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
 				return
