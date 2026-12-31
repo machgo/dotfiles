@@ -32,6 +32,6 @@ link_config() {
 link_config nvim "$config/nvim"
 link_config config.ghostty "$config/ghostty/config.ghostty"
 link_config tmux.conf "$config/tmux/tmux.conf"
-link_config "$rules" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
+link_config "$rules" "$HOME/.codex/AGENTS.md"
 link_config "$rules" "$HOME/.gemini/AGENTS.md"
 exit "$status"
