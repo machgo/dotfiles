@@ -48,6 +48,7 @@ alias k='kubectl'
 # Tools
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[kubectl] )) && source <(kubectl completion zsh)
+(( $+commands[fzf] )) && source <(fzf --zsh)
 
 # Local machine overrides
 if [[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/local.zsh" ]]; then
