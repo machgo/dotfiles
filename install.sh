@@ -31,6 +31,7 @@ link_config() {
 
 link_config nvim "$config/nvim"
 link_config config.ghostty "$config/ghostty/config.ghostty"
+link_config config.mise.toml "$config/mise/config.toml"
 link_config tmux.conf "$config/tmux/tmux.conf"
 link_config zshrc "$HOME/.zshrc"
 link_config "$rules" "$HOME/.codex/AGENTS.md"

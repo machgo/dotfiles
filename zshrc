@@ -46,6 +46,7 @@ alias v='nvim .'
 alias k='kubectl'
 
 # Tools
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[kubectl] )) && source <(kubectl completion zsh)
 (( $+commands[fzf] )) && source <(fzf --zsh)
