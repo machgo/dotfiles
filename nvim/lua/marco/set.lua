@@ -46,4 +46,4 @@ if vim.fn.has('wsl') == 1 then
     }
 end
 
-vim.cmd("colorscheme tokyonight-storm")
+vim.cmd("colorscheme catppuccin-mocha")
