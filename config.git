@@ -20,11 +20,5 @@
 [rerere]
     enabled = true
 
-[pager]
-    blame = delta
-
-[delta]
-    dark = true
-
 [include]
     path = ~/.config/git/local
