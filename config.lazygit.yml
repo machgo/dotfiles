@@ -2,3 +2,27 @@ git:
   diffRenderers:
     - type: stdinFilter
       command: delta --paging=never
+customCommands:
+  - key: "C"
+    context: "files"
+    description: "Commit with emoji"
+    prompts:
+      - type: "menu"
+        title: "Select emoji"
+        key: "Emoji"
+        options:
+          - name: "✨ Feature"
+            value: "✨"
+          - name: "🤠 Bugfix"
+            value: "🤠"
+          - name: "📝 Docs"
+            value: "📝"
+          - name: "♻️ Refactor"
+            value: "♻️"
+          - name: "🔧 Chore"
+            value: "🔧"
+      - type: "input"
+        title: "Commit message"
+        key: "Message"
+    command: 'git commit -m "{{.Form.Message}} {{.Form.Emoji}}"'
+    loadingText: "Committing..."
