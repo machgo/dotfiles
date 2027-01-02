@@ -1,0 +1,30 @@
+[init]
+    defaultBranch = main
+
+[fetch]
+    prune = true
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+
+[merge]
+    conflictStyle = zdiff3
+
+[rerere]
+    enabled = true
+
+[pager]
+    blame = delta
+
+[delta]
+    dark = true
+
+[include]
+    path = ~/.config/git/local
