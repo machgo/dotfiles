@@ -34,3 +34,18 @@ exec zsh
 mise install
 mise bootstrap packages apply
 ```
+
+## Updating
+
+After pulling updated tool versions (e.g. merged Renovate PRs):
+
+```sh
+git pull
+mise install
+mise bootstrap packages upgrade
+```
+
+Update `mise` itself:
+
+- **macOS:** `brew upgrade mise`
+- **Ubuntu:** `mise self-update`
