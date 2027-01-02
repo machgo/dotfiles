@@ -28,7 +28,7 @@ gh = "2.108.0"
 python = "3.15.3"
 go = "1.27.5"
 node = "26.15.1"
-powershell = "7.5.4"
+powershell = "7.7.1"
 
 [bootstrap.packages]
 "apt:build-essential" = "latest"
