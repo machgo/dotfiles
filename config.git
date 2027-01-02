@@ -1,9 +1,7 @@
 [init]
     defaultBranch = main
-
 [fetch]
     prune = true
-
 [pull]
     rebase = true
 
@@ -19,6 +17,21 @@
 
 [rerere]
     enabled = true
+
+[core]
+    pager = delta
+
+[delta]
+    dark = true
+    syntax-theme = Catppuccin Mocha
+    line-numbers = true
+    keep-plus-minus-markers = true
+    plus-style = syntax "#1e3247"
+    plus-emph-style = syntax "#2c4c6e"
+    minus-style = syntax "#3b3526"
+    minus-emph-style = syntax "#5c5136"
+    line-numbers-plus-style = "#89b4fa"
+    line-numbers-minus-style = "#f9e2af"
 
 [include]
     path = ~/.config/git/local

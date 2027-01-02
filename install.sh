@@ -49,6 +49,7 @@ for_each_link() {
     "$1" nvim "$config/nvim"
     "$1" config.ghostty "$config/ghostty/config.ghostty"
     "$1" config.git "$config/git/config"
+    "$1" config.lazygit.yml "$config/lazygit/config.yml"
     "$1" config.mise.toml "$config/mise/config.toml"
     "$1" tmux.conf "$config/tmux/tmux.conf"
     "$1" zshrc "$HOME/.zshrc"
