@@ -41,3 +41,13 @@ powershell = "7.5.4"
 "brew:tmux" = { version = "latest", os = "macos" }
 "brew-cask:ghostty" = { version = "latest", os = "macos" }
 "brew-cask:font-fira-code-nerd-font" = "latest"
+
+[tasks.themes]
+description = "Install or update Catppuccin Mocha themes for k9s and yazi"
+run = """
+set -eu
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+mkdir -p "$config/k9s/skins" "$config/yazi"
+curl -fsSL https://raw.githubusercontent.com/catppuccin/k9s/main/dist/catppuccin-mocha.yaml -o "$config/k9s/skins/catppuccin-mocha.yaml"
+curl -fsSL https://raw.githubusercontent.com/catppuccin/yazi/main/themes/mocha/catppuccin-mocha-blue.toml -o "$config/yazi/theme.toml"
+"""

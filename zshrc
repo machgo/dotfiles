@@ -51,6 +51,7 @@ alias k='kubectl'
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[kubectl] )) && source <(kubectl completion zsh)
 if (( $+commands[fzf] )); then
+    export FZF_DEFAULT_OPTS="--color=base16"
     (( $+commands[bat] )) && export FZF_CTRL_T_OPTS="--preview '[ -d {} ] && ls -lh {} || bat -n --color=always --line-range=:500 {}'"
     source <(fzf --zsh)
 fi

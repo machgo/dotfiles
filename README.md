@@ -33,6 +33,7 @@ exec zsh
 ```sh
 mise install
 mise bootstrap packages apply
+mise run themes
 ```
 
 ## Updating
@@ -43,6 +44,7 @@ After pulling updated tool versions (e.g. merged Renovate PRs):
 git pull
 mise install
 mise bootstrap packages upgrade
+mise run themes
 ```
 
 Update `mise` itself:
