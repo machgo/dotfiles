@@ -42,7 +42,7 @@ alias ll='ls -lh'
 alias la='ls -lha'
 alias g='git'
 alias lg='lazygit'
-alias v='nvim .'
+alias v='nvim'
 alias k='kubectl'
 
 # Tools
