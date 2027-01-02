@@ -49,7 +49,10 @@ alias k='kubectl'
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[kubectl] )) && source <(kubectl completion zsh)
-(( $+commands[fzf] )) && source <(fzf --zsh)
+if (( $+commands[fzf] )); then
+    (( $+commands[bat] )) && export FZF_CTRL_T_OPTS="--preview '[ -d {} ] && ls -lh {} || bat -n --color=always --line-range=:500 {}'"
+    source <(fzf --zsh)
+fi
 
 # Local machine overrides
 if [[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/local.zsh" ]]; then
